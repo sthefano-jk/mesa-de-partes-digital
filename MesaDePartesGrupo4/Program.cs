@@ -1,0 +1,503 @@
+using System;
+
+using System.Collections.Generic;
+
+class Program
+
+{
+
+  static List<string> codigos = new(), nombres = new(), dnis = new(), tipos = new(),
+
+            asuntos = new(), fechas = new(), estados = new(), encargados = new();
+
+
+
+  static int siguienteCodigo = 1;
+
+  static string[] listaAsuntos =
+
+  {
+    "Matricula y traslado de estudiantes",
+    "Solicitud de certificados y constancias",
+    "Solicitud de documentos academicos",
+    "Reclamos sobre docentes",
+    "Problemas de conducta y disciplina",
+    "Problemas de infraestructura y mantenimiento",
+    "Solicitud de becas y apoyo economico",
+    "Justificacion de inasistencias"
+  };
+
+
+
+  static string[] listaEncargados =
+
+  {
+    "Secretaria academica", "Secretaria academica", "Direccion", "Direccion",
+    "Coordinacion de tutoria", "Administracion", "Direccion", "Coordinacion academica"
+  };
+
+
+
+  static string[] tiposTramite =
+
+  {
+    "Matricula o traslado",
+    "Solicitud de certificados o constancias",
+    "Solicitud de documentos academicos",
+    "Reclamo o sugerencia"
+  };
+
+
+
+  static string[] listaEstados = { "Registrado", "Observado", "Aprobado", "Desaprobado" };
+  static string FechaHoy()
+  {
+    return DateTime.Now.ToString("dd/MM/yyyy");
+  }
+  static string LeerTexto(string mensaje)
+  {
+    while (true)
+    {
+      Console.Write(mensaje);
+      string texto = (Console.ReadLine() ?? "").Trim();
+      if (texto != "") return texto;
+      Console.WriteLine("Este campo no puede estar vacio.");
+    }
+  }
+  static bool EsDniValido(string dni)
+  {
+    if (dni.Length != 8) return false;
+    foreach (char c in dni)
+      if (c < '0' || c > '9') return false;
+    return true;
+  }
+
+  static string LeerDni(string mensaje)
+
+  {
+
+    string dni = LeerTexto(mensaje);
+
+
+
+    while (!EsDniValido(dni))
+
+    {
+
+      Console.WriteLine("DNI invalido.");
+
+      dni = LeerTexto("Ingrese nuevamente el DNI: ");
+
+    }
+
+
+
+    return dni;
+
+  }
+
+
+
+  static int LeerOpcion(string titulo, string[] opciones)
+
+  {
+
+    Console.WriteLine(titulo);
+
+
+
+    for (int i = 0; i < opciones.Length; i++)
+
+      Console.WriteLine($"{i + 1}. {opciones[i]}");
+
+
+
+    while (true)
+
+    {
+
+      if (int.TryParse(LeerTexto("Seleccione una opcion: "), out int n)
+
+        && n >= 1 && n <= opciones.Length)
+
+        return n - 1;
+
+
+
+      Console.WriteLine("Opcion invalida.");
+
+    }
+
+  }
+
+
+
+  static int BuscarPosicionCodigo(string buscado)
+
+  {
+
+    for (int i = 0; i < codigos.Count; i++)
+
+      if (codigos[i] == buscado) return i;
+
+
+
+    return -1;
+
+  }
+
+
+
+  static void MostrarDocumento(int p)
+
+  {
+
+    Console.WriteLine("\n===== INFORMACION DEL DOCUMENTO =====");
+
+    Console.WriteLine($"Codigo  : {codigos[p]}\nNombre  : {nombres[p]}\nDNI    : {dnis[p]}\nTipo   : {tipos[p]}");
+
+    Console.WriteLine($"Asunto  : {asuntos[p]}\nFecha   : {fechas[p]}\nEstado  : {estados[p]}\nEncargado : {encargados[p]}");
+
+    Console.WriteLine("=====================================");
+
+  }
+
+
+
+  static void registrar_documento()
+
+  {
+
+    Console.WriteLine("\n--- REGISTRAR DOCUMENTO ---");
+
+
+
+    string nombre = LeerTexto("Nombre y apellidos: ");
+
+    string dni = LeerDni("DNI (8 digitos): ");
+
+
+
+    int idxTipo = LeerOpcion("\nTipo de tramite:", tiposTramite);
+
+    int idxAsunto = LeerOpcion("\n--- SELECCIONE EL ASUNTO ---", listaAsuntos);
+
+
+
+    string asunto = listaAsuntos[idxAsunto];
+
+    string encargado = listaEncargados[idxAsunto];
+
+
+
+    // LA FECHA SE GENERA AUTOMATICAMENTE
+
+    string fecha = DateTime.Now.ToString("dd/MM/yyyy");
+
+
+
+    string codigo = (siguienteCodigo++).ToString();
+
+
+
+    codigos.Add(codigo);
+
+    nombres.Add(nombre);
+
+    dnis.Add(dni);
+
+    tipos.Add(tiposTramite[idxTipo]);
+
+    asuntos.Add(asunto);
+
+    fechas.Add(fecha);
+
+    estados.Add("Registrado");
+
+    encargados.Add(encargado);
+
+
+
+    Console.WriteLine($"\n===== CARGO DE RECEPCION =====\nCodigo  : {codigo}\nNombre  : {nombre}\nDNI    : {dni}");
+
+    Console.WriteLine($"Asunto  : {asunto}\nFecha   : {fecha}\nEstado  : Registrado\nEncargado : {encargado}");
+
+    Console.WriteLine("==============================\nDocumento registrado correctamente.");
+
+  }
+
+
+
+  static void buscar_documento()
+
+  {
+
+    Console.WriteLine("\n--- BUSCAR POR CODIGO ---");
+
+
+
+    int p = BuscarPosicionCodigo(LeerTexto("Codigo a buscar: "));
+
+
+
+    if (p == -1)
+
+      Console.WriteLine("No existe ese documento.");
+
+    else
+
+      MostrarDocumento(p);
+
+  }
+
+
+
+  static void buscar_por_dni()
+
+  {
+
+    Console.WriteLine("\n--- BUSCAR POR DNI ---");
+
+
+
+    string dni = LeerDni("Ingrese el DNI: ");
+
+    bool encontrado = false;
+
+
+
+    for (int i = 0; i < dnis.Count; i++)
+
+    {
+
+      if (dnis[i] == dni)
+
+      {
+
+        MostrarDocumento(i);
+
+        encontrado = true;
+
+      }
+
+    }
+
+
+
+    if (!encontrado)
+
+      Console.WriteLine("No se encontraron documentos con ese DNI.");
+
+  }
+
+
+
+  static void cambiar_estado()
+
+  {
+
+    Console.WriteLine("\n--- ACTUALIZAR ESTADO ---");
+
+
+
+    int p = BuscarPosicionCodigo(LeerTexto("Codigo del documento: "));
+
+
+
+    if (p == -1)
+
+    {
+
+      Console.WriteLine("Documento no encontrado.");
+
+      return;
+
+    }
+
+
+
+    Console.WriteLine($"\nEstado actual: {estados[p]}");
+
+
+
+    estados[p] = listaEstados[LeerOpcion("\nSeleccione el nuevo estado:", listaEstados)];
+
+
+
+    Console.WriteLine($"\nEstado actualizado correctamente.\nNuevo estado: {estados[p]}");
+
+  }
+
+
+
+  static void derivar_documento()
+
+  {
+
+    Console.WriteLine("\n--- DERIVAR DOCUMENTO ---");
+
+
+
+    int p = BuscarPosicionCodigo(LeerTexto("Codigo del documento: "));
+
+
+
+    if (p == -1)
+
+    {
+
+      Console.WriteLine("Documento no encontrado.");
+
+      return;
+
+    }
+
+
+
+    Console.WriteLine($"\nAsunto: {asuntos[p]}\nEncargado actual: {encargados[p]}\n\nEl documento sera derivado al area correspondiente.");
+
+
+
+    int idx = Array.IndexOf(listaAsuntos, asuntos[p]);
+
+
+
+    if (idx != -1)
+
+      encargados[p] = listaEncargados[idx];
+
+
+
+    Console.WriteLine($"\nDocumento derivado correctamente.\nResponsable: {encargados[p]}");
+
+  }
+
+
+
+  static void eliminar_documento()
+
+  {
+
+    Console.WriteLine("\n--- ELIMINAR DOCUMENTO RESUELTO ---");
+
+
+
+    int p = BuscarPosicionCodigo(LeerTexto("Codigo del documento: "));
+
+
+
+    if (p == -1)
+
+    {
+
+      Console.WriteLine("Documento no encontrado.");
+
+      return;
+
+    }
+
+
+
+    MostrarDocumento(p);
+
+
+
+    if (estados[p] != "Aprobado")
+
+    {
+
+      Console.WriteLine("\nNo se puede eliminar.\nEl documento debe estar aprobado.");
+
+      return;
+
+    }
+
+
+
+    Console.Write("\nDesea eliminar este documento? (S/N): ");
+
+
+
+    if ((Console.ReadLine() ?? "").Trim().ToUpper() == "S")
+
+    {
+
+      codigos.RemoveAt(p);
+
+      nombres.RemoveAt(p);
+
+      dnis.RemoveAt(p);
+
+      tipos.RemoveAt(p);
+
+      asuntos.RemoveAt(p);
+
+      fechas.RemoveAt(p);
+
+      estados.RemoveAt(p);
+
+      encargados.RemoveAt(p);
+
+
+
+      Console.WriteLine("Documento eliminado correctamente.");
+
+    }
+
+    else
+
+    {
+
+      Console.WriteLine("Operacion cancelada.");
+
+    }
+
+  }
+
+
+
+  static void Main()
+
+  {
+
+    while (true)
+
+    {
+
+      Console.WriteLine($"\n==================================\n MESA DE PARTES DIGITAL ({FechaHoy()})\n==================================");
+
+      Console.WriteLine("1. Registrar documento\n2. Buscar por codigo\n3. Buscar por DNI");
+
+      Console.WriteLine("4. Actualizar estado del proceso\n5. Derivar documento al encargado");
+
+      Console.WriteLine("6. Eliminar documento resuelto\n7. Salir\n==================================");
+
+
+
+      switch (LeerTexto("Elige una opcion: "))
+
+      {
+
+        case "1": registrar_documento(); break;
+
+        case "2": buscar_documento(); break;
+
+        case "3": buscar_por_dni(); break;
+
+        case "4": cambiar_estado(); break;
+
+        case "5": derivar_documento(); break;
+
+        case "6": eliminar_documento(); break;
+
+        case "7": Console.WriteLine("Hasta luego."); return;
+
+        default: Console.WriteLine("Opcion no valida."); break;
+
+      }
+
+    }
+
+  }
+
+}
