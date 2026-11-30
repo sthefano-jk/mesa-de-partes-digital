@@ -185,6 +185,7 @@ class Program
     }
     Console.WriteLine($"\nEstado actual: {estados[p]}");
     estados[p] = listaEstados[LeerOpcion("\nSeleccione el nuevo estado:", listaEstados)];
+    GuardarArchivo();
     Console.WriteLine($"\nEstado actualizado correctamente.\nNuevo estado: {estados[p]}");
   }
   static void derivar_documento()
@@ -201,6 +202,7 @@ class Program
     int idx = Array.IndexOf(listaAsuntos, asuntos[p]);
     if (idx != -1)
       encargados[p] = listaEncargados[idx];
+    GuardarArchivo();
     Console.WriteLine($"\nDocumento derivado correctamente.\nResponsable: {encargados[p]}");
   }
   static void eliminar_documento()
@@ -229,6 +231,7 @@ class Program
       fechas.RemoveAt(p);
       estados.RemoveAt(p);
       encargados.RemoveAt(p);
+      GuardarArchivo();
       Console.WriteLine("Documento eliminado correctamente.");
     }
     else
@@ -253,7 +256,7 @@ class Program
         case "4": cambiar_estado(); break;
         case "5": derivar_documento(); break;
         case "6": eliminar_documento(); break;
-        case "7": Console.WriteLine("Hasta luego."); return;
+        case "7": GuardarArchivo(); Console.WriteLine("Hasta luego."); return;
         default: Console.WriteLine("Opcion no valida."); break;
       }
     }
