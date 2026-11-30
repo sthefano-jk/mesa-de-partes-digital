@@ -87,6 +87,13 @@ class Program
       if (codigos[i] == buscado) return i;
     return -1;
   }
+
+  static void Agregar(params string[] fila)
+  {
+    for (int k = 0; k < columnas.Length; k++)
+      columnas[k].Add(fila[k]);
+  }
+
   static void MostrarDocumento(int p)
   {
 
@@ -109,14 +116,7 @@ class Program
     string encargado = listaEncargados[idxAsunto];
     string fecha = FechaHoy();
     string codigo = (siguienteCodigo++).ToString();
-    codigos.Add(codigo);
-    nombres.Add(nombre);
-    dnis.Add(dni);
-    tipos.Add(tiposTramite[idxTipo]);
-    asuntos.Add(asunto);
-    fechas.Add(fecha);
-    estados.Add("Registrado");
-    encargados.Add(encargado);
+    Agregar(codigo, nombre, dni, tiposTramite[idxTipo], asunto, fecha, "Registrado", encargado);
     Console.WriteLine($"\n===== CARGO DE RECEPCION =====\nCodigo  : {codigo}\nNombre  : {nombre}\nDNI    : {dni}");
     Console.WriteLine($"Asunto  : {asunto}\nFecha   : {fecha}\nEstado  : Registrado\nEncargado : {encargado}");
     Console.WriteLine("==============================\nDocumento registrado correctamente.");
