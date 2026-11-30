@@ -94,6 +94,31 @@ class Program
       columnas[k].Add(fila[k]);
   }
 
+
+  static void GuardarArchivo()
+  {
+    List<string> lineas = new();
+    for (int i = 0; i < codigos.Count; i++)
+      lineas.Add(string.Join(sep, columnas.Select(c => c[i])));
+    File.WriteAllLines(archivoTxt, lineas);
+  }
+
+  static void CargarArchivo()
+  {
+    if (!File.Exists(archivoTxt)) return;
+    int maxCod = 0;
+    foreach (string linea in File.ReadAllLines(archivoTxt))
+    {
+      if (string.IsNullOrWhiteSpace(linea)) continue;
+      string[] partes = linea.Split(new string[] { sep }, StringSplitOptions.None);
+      if (partes.Length != 8) continue;
+      Agregar(partes.Select(p => p.Trim()).ToArray());
+      if (int.TryParse(partes[0].Trim(), out int numCod) && numCod > maxCod)
+        maxCod = numCod;
+    }
+    siguienteCodigo = maxCod + 1;
+  }
+
   static void MostrarDocumento(int p)
   {
 
@@ -117,6 +142,7 @@ class Program
     string fecha = FechaHoy();
     string codigo = (siguienteCodigo++).ToString();
     Agregar(codigo, nombre, dni, tiposTramite[idxTipo], asunto, fecha, "Registrado", encargado);
+    GuardarArchivo();
     Console.WriteLine($"\n===== CARGO DE RECEPCION =====\nCodigo  : {codigo}\nNombre  : {nombre}\nDNI    : {dni}");
     Console.WriteLine($"Asunto  : {asunto}\nFecha   : {fecha}\nEstado  : Registrado\nEncargado : {encargado}");
     Console.WriteLine("==============================\nDocumento registrado correctamente.");
@@ -212,6 +238,7 @@ class Program
   }
   static void Main()
   {
+    CargarArchivo();
     while (true)
     {
       Console.WriteLine($"\n==================================\n MESA DE PARTES DIGITAL ({FechaHoy()})\n==================================");
