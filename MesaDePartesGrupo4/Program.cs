@@ -1,9 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 class Program
 {
+    static string archivoTxt = "expedientes.txt";
+    static string sep = " | ";
   static List<string> codigos = new(), nombres = new(), dnis = new(), tipos = new(),
             asuntos = new(), fechas = new(), estados = new(), encargados = new();
+
+  static List<string>[] columnas = { codigos, nombres, dnis, tipos, asuntos, fechas, estados, encargados };
 
   static int siguienteCodigo = 1;
 
