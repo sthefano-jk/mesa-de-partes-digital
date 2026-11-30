@@ -129,6 +129,33 @@ class Program
 
   }
 
+
+  static void Intercambiar(int i, int j)
+  {
+    foreach (var lista in columnas)
+      (lista[i], lista[j]) = (lista[j], lista[i]);
+  }
+
+  static void ordenar_y_listar()
+  {
+    Console.WriteLine("\n--- LISTADO ORDENADO POR CODIGO ---");
+    if (codigos.Count == 0)
+    {
+      Console.WriteLine("No hay documentos registrados.");
+      return;
+    }
+    for (int i = 0; i < codigos.Count - 1; i++)
+      for (int j = 0; j < codigos.Count - 1 - i; j++)
+      {
+        int a = int.TryParse(codigos[j], out int na) ? na : 0;
+        int b = int.TryParse(codigos[j + 1], out int nb) ? nb : 0;
+        if (a > b) Intercambiar(j, j + 1);
+      }
+    for (int i = 0; i < codigos.Count; i++)
+      MostrarDocumento(i);
+    GuardarArchivo();
+  }
+
   static void registrar_documento()
 
   {
@@ -240,7 +267,7 @@ class Program
       Console.WriteLine($"\n==================================\n MESA DE PARTES DIGITAL ({FechaHoy()})\n==================================");
       Console.WriteLine("1. Registrar documento\n2. Buscar por codigo\n3. Buscar por DNI");
       Console.WriteLine("4. Actualizar estado del proceso\n5. Derivar documento al encargado");
-      Console.WriteLine("6. Eliminar documento resuelto\n7. Salir\n==================================");
+      Console.WriteLine("6. Eliminar documento resuelto\n7. Ordenar y listar documentos\n8. Salir\n==================================");
       switch (LeerTexto("Elige una opcion: "))
       {
         case "1": registrar_documento(); break;
@@ -249,7 +276,8 @@ class Program
         case "4": cambiar_estado(); break;
         case "5": derivar_documento(); break;
         case "6": eliminar_documento(); break;
-        case "7": GuardarArchivo(); Console.WriteLine("Hasta luego."); return;
+        case "7": ordenar_y_listar(); break;
+        case "8": GuardarArchivo(); Console.WriteLine("Hasta luego."); return;
         default: Console.WriteLine("Opcion no valida."); break;
       }
     }
