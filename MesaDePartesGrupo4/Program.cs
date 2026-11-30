@@ -101,7 +101,7 @@ class Program
     int idxAsunto = LeerOpcion("\n--- SELECCIONE EL ASUNTO ---", listaAsuntos);
     string asunto = listaAsuntos[idxAsunto];
     string encargado = listaEncargados[idxAsunto];
-    string fecha = DateTime.Now.ToString("dd/MM/yyyy");
+    string fecha = FechaHoy();
     string codigo = (siguienteCodigo++).ToString();
     codigos.Add(codigo);
     nombres.Add(nombre);
