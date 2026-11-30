@@ -74,7 +74,10 @@ class Program
         while (true)
         {
             if (int.TryParse(LeerTexto("Seleccione una opcion: "), out int n) && n >= 1 && n <= opciones.Length)
+            {
+                Console.Clear();
                 return n - 1;
+            }
             Console.WriteLine("Opcion invalida.");
         }
     }
@@ -274,12 +277,16 @@ class Program
 
         while (true)
         {
+            Console.Clear();
             Console.WriteLine($"\n==================================\n MESA DE PARTES DIGITAL ({FechaHoy()})\n==================================");
             Console.WriteLine("1. Registrar documento\n2. Buscar por codigo\n3. Buscar por DNI");
             Console.WriteLine("4. Actualizar estado del proceso\n5. Derivar documento al encargado");
             Console.WriteLine("6. Eliminar documento resuelto\n7. Ordenar y listar documentos\n8. Salir\n==================================");
 
-            switch (LeerTexto("Elige una opcion: "))
+            string opcion = LeerTexto("Elige una opcion: ");
+            Console.Clear();
+
+            switch (opcion)
             {
                 case "1": registrar_documento(); break;
                 case "2": buscar_documento(); break;
