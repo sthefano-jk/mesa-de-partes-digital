@@ -223,14 +223,7 @@ class Program
     Console.Write("\nDesea eliminar este documento? (S/N): ");
     if ((Console.ReadLine() ?? "").Trim().ToUpper() == "S")
     {
-      codigos.RemoveAt(p);
-      nombres.RemoveAt(p);
-      dnis.RemoveAt(p);
-      tipos.RemoveAt(p);
-      asuntos.RemoveAt(p);
-      fechas.RemoveAt(p);
-      estados.RemoveAt(p);
-      encargados.RemoveAt(p);
+      foreach (var lista in columnas) lista.RemoveAt(p);
       GuardarArchivo();
       Console.WriteLine("Documento eliminado correctamente.");
     }
