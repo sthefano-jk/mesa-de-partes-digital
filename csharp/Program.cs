@@ -60,9 +60,10 @@ class Program
     {
         while (true)
         {
+            string fechaTexto = fecha.ToString("dd/MM/yyyy");
             var disponibles = horarios
                 .Where(h => !Enumerable.Range(0, codigos.Count)
-                    .Any(i => fechas[i] == fecha.ToString("dd/MM/yyyy") && horas[i] == h))
+                    .Any(i => fechas[i] == fechaTexto && horas[i] == h))
                 .ToArray();
 
             if (disponibles.Length == 0)
